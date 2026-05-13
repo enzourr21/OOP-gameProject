@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="pop.css">
+    <title>Pressure Pop</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+    </style>
+</head>
+
+<body>
+
+    <div id="frame">
+
+        <!-- ════ START SCREEN ════ -->
+        <div id="screen-start" class="screen active">
+            <div class="game-title">Pressure <span>Pop</span></div>
+            <div class="game-sub">Tap tiles from smallest to largest.<br>Clear the board to earn bonus time!</div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="l-hex" style="background:#3cb54a">42</div>
+                    <div class="legend-text"><strong>Integer</strong><span>A plain number</span></div>
+                </div>
+                <div class="legend-item">
+                    <div class="l-hex" style="background:#2196f3">⚄</div>
+                    <div class="legend-text"><strong>Dice</strong><span>Count the dots</span></div>
+                </div>
+                <div class="legend-item">
+                    <div class="l-hex" style="background:#e07820">VII</div>
+                    <div class="legend-text"><strong>Roman</strong><span>Roman numerals</span></div>
+                </div>
+                <div class="legend-item">
+                    <div class="l-hex" style="background:#17a589">Tri</div>
+                    <div class="legend-text"><strong>Greek</strong><span>Greek prefix (1–10)</span></div>
+                </div>
+                <div class="legend-item">
+                    <div class="l-hex" style="background:#e74c3c">!</div>
+                    <div class="legend-text"><strong>Bad tile</strong><span>Steals your time</span></div>
+                </div>
+                <div class="legend-item">
+                    <div class="l-hex" style="background:#9b59b6">?</div>
+                    <div class="legend-text"><strong>Mystery</strong><span>A random buff</span></div>
+                </div>
+            </div>
+
+            <button class="btn-play" onclick="startGame()">Play</button>
+        </div>
+
+        <!-- ════ GAME SCREEN ════ -->
+        <div id="screen-game" style="display:none;flex-direction:column;flex:1;">
+
+            <!-- HUD -->
+            <div id="hud">
+                <div class="hud-btns">
+                    <button class="hud-btn" id="btn-pause" onclick="togglePause()">⏸</button>
+                    <button class="hud-btn" onclick="showHelp()">?</button>
+                </div>
+                <div class="hud-center">
+                    <div class="timer" id="timer">01:10</div>
+                    <div class="score-box">Score<span id="score-val">0</span></div>
+                </div>
+                <div class="hud-right">
+                    <span class="diff-badge" id="diff-badge" style="background:var(--green)">Easy</span>
+                    <div id="buff-area"></div>
+                </div>
+            </div>
+
+            <!-- Board -->
+            <div id="board"></div>
+
+            <!-- Toast & streak -->
+            <div id="toast"></div>
+            <div id="streak-flash"></div>
+
+            <!-- Pause overlay -->
+            <div class="overlay" id="overlay-pause">
+                <div class="overlay-title">Paused</div>
+                <button class="btn-resume" onclick="togglePause()">Resume</button>
+                <button class="btn-exit" onclick="exitToMenu()">Exit to Menu</button>
+            </div>
+        </div>
+
+        <!-- ════ END SCREEN ════ -->
+        <div id="screen-end" class="screen">
+            <div class="end-title" id="end-title">Time's Up!</div>
+            <div class="end-score" id="end-score">0</div>
+            <div class="end-sub" id="end-sub"></div>
+            <div class="diff-track">
+                <div class="diff-labels"><span>Easy</span><span>Medium</span><span>Hard</span><span>Extreme</span></div>
+                <div class="diff-bar-bg">
+                    <div class="diff-bar-fill" id="diff-bar-fill" style="width:0%"></div>
+                </div>
+            </div>
+            <button class="btn-replay" onclick="startGame()">Play Again</button>
+            <button class="btn-menu" onclick="goMenu()">Main Menu</button>
+        </div>
+
+    </div>
+
+    <script src="pop.js"></script>
+</body>
+
+</html>
